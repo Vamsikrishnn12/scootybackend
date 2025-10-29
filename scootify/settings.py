@@ -39,6 +39,8 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'scootify.urls'
 
+
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
