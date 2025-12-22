@@ -9,7 +9,8 @@ import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-temp-key-for-dev')
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+# DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'  # Change default to 'True' for dev
 
 ALLOWED_HOSTS = ['*']
 
@@ -38,6 +39,11 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'scootify.urls'
+
+
+import os
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY")
+GOOGLE_MAPS_API_KEY = "AIzaSyBNnOjHqQeCAF3bz2exFfwHw_ka8_eMiNg"
 
 
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
@@ -92,5 +98,17 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # ✅ Allow all origins for now (safe for testing)
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+    'x-admin-token',
+]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
